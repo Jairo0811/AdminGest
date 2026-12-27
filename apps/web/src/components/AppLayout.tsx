@@ -275,10 +275,8 @@ export function AppLayout() {
           <div className="global-search" role="search">
             <Search aria-hidden="true" size={18} />
             <input
-              aria-autocomplete="list"
               aria-controls="global-search-results"
-              aria-expanded={search.trim().length >= 2}
-              role="combobox"
+              type="search"
               aria-label="Buscar en AdminGest"
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Buscar clientes, proyectos..."
@@ -294,6 +292,13 @@ export function AppLayout() {
                 {searchQuery.isLoading ? (
                   <div className="popover-state" role="status">
                     Buscando…
+                  </div>
+                ) : searchQuery.isError ? (
+                  <div className="popover-state" role="alert">
+                    No fue posible realizar la búsqueda.{' '}
+                    <button onClick={() => void searchQuery.refetch()} type="button">
+                      Reintentar
+                    </button>
                   </div>
                 ) : searchQuery.data?.length ? (
                   searchQuery.data.map((item) => (
