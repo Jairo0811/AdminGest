@@ -36,6 +36,10 @@
   color: #0b5b9d;
   background: #e6f2ff;
 }
+.verification-badge.expired {
+  color: #854d0e;
+  background: #fffbeb;
+}
 .verification-badge.invalid {
   color: #9b2c2c;
   background: #fff0f0;
