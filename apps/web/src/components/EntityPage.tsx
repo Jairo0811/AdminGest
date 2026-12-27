@@ -210,7 +210,12 @@ export function EntityPage({
   );
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
-  const visibleItems = filtered.slice((page - 1) * pageSize, page * pageSize);
+  const effectivePage = Math.min(page, totalPages);
+  const visibleItems = filtered.slice((effectivePage - 1) * pageSize, effectivePage * pageSize);
+
+  useEffect(() => {
+    if (page > totalPages) setPage(totalPages);
+  }, [page, totalPages]);
 
   const exportColumns = useMemo<ExportColumn<Entity>[]>(
     () =>
@@ -469,21 +474,21 @@ export function EntityPage({
             </select>
           </label>
           <span aria-live="polite">
-            Página {page} de {totalPages}
+            Página {effectivePage} de {totalPages}
           </span>
           <div>
             <button
               aria-label="Página anterior"
-              disabled={page === 1}
-              onClick={() => setPage((value) => value - 1)}
+              disabled={effectivePage === 1}
+              onClick={() => setPage(Math.max(1, effectivePage - 1))}
               type="button"
             >
               <ChevronLeft size={18} />
             </button>
             <button
               aria-label="Página siguiente"
-              disabled={page === totalPages}
-              onClick={() => setPage((value) => value + 1)}
+              disabled={effectivePage === totalPages}
+              onClick={() => setPage(Math.min(totalPages, effectivePage + 1))}
               type="button"
             >
               <ChevronRight size={18} />
