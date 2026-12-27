@@ -14,7 +14,8 @@ export function ForgotPasswordPage() {
     setSubmitting(true);
     setMessage('');
     setError('');
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
 
     try {
       const result = await api<{ message: string }>('/auth/forgot-password', {
@@ -22,7 +23,7 @@ export function ForgotPasswordPage() {
         body: JSON.stringify({ email: String(form.get('email')) }),
       });
       setMessage(result.message);
-      event.currentTarget.reset();
+      formElement.reset();
     } catch (submitError) {
       setError(
         submitError instanceof Error
