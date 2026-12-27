@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { KeyRound, Save, UserCircle } from 'lucide-react';
 import { api } from '../api/client';
+import { isStrongPassword, PASSWORD_POLICY_MESSAGE } from '../utils/password-policy';
 import { useAuth } from '../auth/AuthContext';
 
 interface Profile {
@@ -116,6 +117,10 @@ export function ProfilePage() {
     const form = event.currentTarget;
     const data = new FormData(form);
     const newPassword = String(data.get('newPassword'));
+    if (!isStrongPassword(newPassword)) {
+      setError(PASSWORD_POLICY_MESSAGE);
+      return;
+    }
     if (newPassword !== String(data.get('confirmPassword'))) {
       setError('La confirmación de contraseña no coincide.');
       return;
@@ -218,7 +223,7 @@ export function ProfilePage() {
             <KeyRound />
             <div>
               <h2>Cambiar contraseña</h2>
-              <p>Usa al menos 10 caracteres y no reutilices la contraseña actual.</p>
+              <p>Entre 10 y 72 caracteres, con mayúscula, minúscula y número. No reutilices la contraseña actual.</p>
             </div>
           </div>
           <div className="form-grid">
