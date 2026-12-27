@@ -3,6 +3,7 @@ import { ArrowLeft, CheckCircle2, KeyRound } from 'lucide-react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../api/client';
 import { BrandLogo } from '../components/BrandLogo';
+import { isStrongPassword, PASSWORD_POLICY_MESSAGE } from '../utils/password-policy';
 
 export function ResetPasswordPage() {
   const [searchParams] = useSearchParams();
@@ -21,6 +22,10 @@ export function ResetPasswordPage() {
 
     if (!token) {
       setError('El enlace de recuperación no contiene un token válido.');
+      return;
+    }
+    if (!isStrongPassword(password)) {
+      setError(PASSWORD_POLICY_MESSAGE);
       return;
     }
     if (password !== confirmation) {
@@ -55,7 +60,7 @@ export function ResetPasswordPage() {
           <div>
             <p className="eyebrow">Nueva credencial</p>
             <h2>Restablecer contraseña</h2>
-            <p>Utiliza al menos 10 caracteres, una mayúscula, una minúscula y un número.</p>
+            <p>Utiliza entre 10 y 72 caracteres, una mayúscula, una minúscula y un número.</p>
           </div>
           {success ? (
             <div className="alert success">
@@ -68,6 +73,7 @@ export function ResetPasswordPage() {
                 <input
                   autoComplete="new-password"
                   minLength={10}
+                  maxLength={72}
                   name="password"
                   required
                   type="password"
@@ -78,6 +84,7 @@ export function ResetPasswordPage() {
                 <input
                   autoComplete="new-password"
                   minLength={10}
+                  maxLength={72}
                   name="confirmation"
                   required
                   type="password"
