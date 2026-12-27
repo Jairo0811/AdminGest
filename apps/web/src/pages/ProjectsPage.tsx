@@ -1,3 +1,4 @@
+import { formatCalendarDate } from '../utils/calendar-date';
 import { ChangeEvent, useMemo, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { CalendarRange, Download, FileUp, List, Milestone, Printer } from 'lucide-react';
@@ -343,11 +344,11 @@ export function ProjectsPage() {
           ) : (
             <div className="timeline-card">
               <div className="timeline-scale">
-                <span>{new Date(timeline.min).toLocaleDateString('es-DO')}</span>
+                <span>{formatCalendarDate(new Date(timeline.min).toISOString())}</span>
                 <span>
-                  {new Date((timeline.min + timeline.max) / 2).toLocaleDateString('es-DO')}
+                  {formatCalendarDate(new Date((timeline.min + timeline.max) / 2).toISOString())}
                 </span>
-                <span>{new Date(timeline.max).toLocaleDateString('es-DO')}</span>
+                <span>{formatCalendarDate(new Date(timeline.max).toISOString())}</span>
               </div>
 
               <div className="timeline-list">
@@ -454,11 +455,11 @@ export function ProjectsPage() {
           ) : (
             <div className="timeline-card task-gantt">
               <div className="timeline-scale">
-                <span>{new Date(taskTimeline.min).toLocaleDateString('es-DO')}</span>
+                <span>{formatCalendarDate(new Date(taskTimeline.min).toISOString())}</span>
                 <span>
-                  {new Date((taskTimeline.min + taskTimeline.max) / 2).toLocaleDateString('es-DO')}
+                  {formatCalendarDate(new Date((taskTimeline.min + taskTimeline.max) / 2).toISOString())}
                 </span>
-                <span>{new Date(taskTimeline.max).toLocaleDateString('es-DO')}</span>
+                <span>{formatCalendarDate(new Date(taskTimeline.max).toISOString())}</span>
               </div>
 
               <div className="timeline-list">
