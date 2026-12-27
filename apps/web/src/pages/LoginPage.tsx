@@ -24,6 +24,7 @@ import {
   normalizeDominicanTaxId,
   validateDominicanTaxId,
 } from '../utils/dominican-tax-id';
+import { isStrongPassword, PASSWORD_POLICY_MESSAGE } from '../utils/password-policy';
 
 const productPillars = [
   {
@@ -90,13 +91,16 @@ export function LoginPage() {
           throw new Error(taxIdError);
         }
 
+        const password = String(form.get('password'));
+        if (!isStrongPassword(password)) throw new Error(PASSWORD_POLICY_MESSAGE);
+
         await register({
           companyName: String(form.get('companyName')),
           taxId: taxId ? normalizeDominicanTaxId(taxId) : undefined,
           firstName: String(form.get('firstName')),
           lastName: String(form.get('lastName')),
           email: String(form.get('email')),
-          password: String(form.get('password')),
+          password,
         });
       }
     } catch (submitError) {
@@ -247,12 +251,13 @@ export function LoginPage() {
                 aria-label="Contraseña"
                 autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
                 minLength={mode === 'login' ? 8 : 10}
+                maxLength={mode === 'register' ? 72 : undefined}
                 name="password"
                 required
                 type="password"
               />
               {mode === 'register' && (
-                <small id="password-help">Utiliza al menos 10 caracteres.</small>
+                <small id="password-help">Entre 10 y 72 caracteres, con mayúscula, minúscula y número.</small>
               )}
             </label>
 
