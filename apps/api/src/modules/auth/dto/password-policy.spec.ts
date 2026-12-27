@@ -1,6 +1,6 @@
 import { validateSync } from 'class-validator';
 import { RegisterDto } from './register.dto';
-import { ChangePasswordDto } from '../../../users/dto/change-password.dto';
+import { ChangePasswordDto } from '../../users/dto/change-password.dto';
 
 describe('New password validation', () => {
   const registration = (password: string) =>
