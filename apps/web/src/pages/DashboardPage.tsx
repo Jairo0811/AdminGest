@@ -336,7 +336,9 @@ export function DashboardPage() {
       <div className="page-heading">
         <div>
           <p className="eyebrow">{profile.eyebrow}</p>
-          <h1>{greeting}, {user?.firstName}</h1>
+          <h1>
+            {greeting}, {user?.firstName}
+          </h1>
           <p>{profile.description}</p>
         </div>
         <span className="date-chip">

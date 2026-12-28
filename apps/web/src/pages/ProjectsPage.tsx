@@ -348,9 +348,7 @@ export function ProjectsPage() {
             <div className="timeline-card">
               <div className="timeline-scale">
                 <span>{displayTimelineDate(timeline.min)}</span>
-                <span>
-                  {displayTimelineDate((timeline.min + timeline.max) / 2)}
-                </span>
+                <span>{displayTimelineDate((timeline.min + timeline.max) / 2)}</span>
                 <span>{displayTimelineDate(timeline.max)}</span>
               </div>
 
@@ -459,9 +457,7 @@ export function ProjectsPage() {
             <div className="timeline-card task-gantt">
               <div className="timeline-scale">
                 <span>{displayTimelineDate(taskTimeline.min)}</span>
-                <span>
-                  {displayTimelineDate((taskTimeline.min + taskTimeline.max) / 2)}
-                </span>
+                <span>{displayTimelineDate((taskTimeline.min + taskTimeline.max) / 2)}</span>
                 <span>{displayTimelineDate(taskTimeline.max)}</span>
               </div>
 

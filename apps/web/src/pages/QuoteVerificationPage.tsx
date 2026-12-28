@@ -110,9 +110,7 @@ export function QuoteVerificationPage() {
       <section className="verification-card">
         <header className="verification-header">
           <BrandLogo />
-          <span
-            className={`verification-badge ${badgeStyle}`}
-          >
+          <span className={`verification-badge ${badgeStyle}`}>
             {invalid ? (
               <XCircle size={18} />
             ) : expired ? (
@@ -148,9 +146,7 @@ export function QuoteVerificationPage() {
           </div>
           <div>
             <dt>Válida hasta</dt>
-            <dd>
-              {quote.validUntil ? formatCalendarDate(quote.validUntil) : 'Sin vencimiento'}
-            </dd>
+            <dd>{quote.validUntil ? formatCalendarDate(quote.validUntil) : 'Sin vencimiento'}</dd>
           </div>
           <div>
             <dt>Subtotal</dt>
