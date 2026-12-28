@@ -257,7 +257,7 @@ export function LoginPage() {
                 type="password"
               />
               {mode === 'register' && (
-                <small id="password-help">Entre 10 y 72 caracteres, con mayúscula, minúscula y número.</small>
+                <small id="password-help">10–72 caracteres: mayúscula, minúscula y número.</small>
               )}
             </label>
 
