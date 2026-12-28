@@ -152,7 +152,7 @@ export function LoginPage() {
             </span>
             <span>
               <Cloud aria-hidden="true" size={19} />
-              100% en la nube
+              Preparado para la nube
             </span>
             <span>
               <ShieldCheck aria-hidden="true" size={19} />
