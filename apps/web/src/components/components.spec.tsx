@@ -166,6 +166,7 @@ describe('EntityPage', () => {
     await act(async () => resolveSave({ id: '2' }));
     expect(await screen.findByText('Cliente guardado correctamente.')).toBeInTheDocument();
   });
+
   it('clamps the active page when the last item on that page disappears', async () => {
     const items = Array.from({ length: 11 }, (_, index) => ({
       id: String(index + 1),
@@ -183,5 +184,4 @@ describe('EntityPage', () => {
     expect(await screen.findByText('Cliente 10')).toBeInTheDocument();
     expect(screen.queryByText('Cliente 11')).not.toBeInTheDocument();
   });
-
 });
