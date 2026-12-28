@@ -223,7 +223,7 @@ export function ProfilePage() {
             <KeyRound />
             <div>
               <h2>Cambiar contraseña</h2>
-              <p>Entre 10 y 72 caracteres, con mayúscula, minúscula y número. No reutilices la contraseña actual.</p>
+              <p>Usa 10 a 72 caracteres con mayúscula, minúscula y número.</p>
             </div>
           </div>
           <div className="form-grid">
