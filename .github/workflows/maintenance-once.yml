@@ -1,0 +1,56 @@
+name: AdminGest maintenance (one-time)
+on:
+  push:
+    branches:
+      - fix/v1.2.0-final-polish
+    paths:
+      - .github/workflows/maintenance-once.yml
+
+permissions:
+  contents: write
+
+jobs:
+  polish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts
+      - name: Format only flagged files
+        run: |
+          npx prettier --write \
+            apps/web/src/pages/DashboardPage.tsx \
+            apps/web/src/pages/ProjectsPage.tsx \
+            apps/web/src/pages/QuoteVerificationPage.tsx
+      - name: Apply compatible dependency security patches only
+        run: npm audit fix --ignore-scripts
+        continue-on-error: true
+      - name: Summarize audit (critical)
+        run: npm audit --audit-level=critical
+        continue-on-error: true
+      - name: Verify formatting
+        run: npm run format:check
+      - name: Commit only changed formatting and dependency manifests
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- \
+            apps/web/src/pages/DashboardPage.tsx \
+            apps/web/src/pages/ProjectsPage.tsx \
+            apps/web/src/pages/QuoteVerificationPage.tsx \
+            package.json package-lock.json apps/web/package.json apps/api/package.json
+          if git diff --cached --quiet; then
+            echo "No maintenance changes to commit."
+          else
+            git diff --cached --stat
+            git commit -m "chore: format final polish and patch compatible dependencies"
+            git push origin HEAD:fix/v1.2.0-final-polish
+          fi
