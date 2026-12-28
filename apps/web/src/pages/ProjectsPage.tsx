@@ -76,6 +76,9 @@ const PROJECT_STATUS_LABELS: Record<string, string> = Object.fromEntries(
     .options!.map((option) => [option.value, option.label]),
 );
 
+const displayTimelineDate = (timestamp: number) =>
+  formatCalendarDate(new Date(timestamp).toISOString());
+
 const daysBetween = (start?: string, finish?: string) => {
   if (!start || !finish) return 0;
   const milliseconds = new Date(finish).getTime() - new Date(start).getTime();
@@ -344,11 +347,11 @@ export function ProjectsPage() {
           ) : (
             <div className="timeline-card">
               <div className="timeline-scale">
-                <span>{formatCalendarDate(new Date(timeline.min).toISOString())}</span>
+                <span>{displayTimelineDate(timeline.min)}</span>
                 <span>
-                  {formatCalendarDate(new Date((timeline.min + timeline.max) / 2).toISOString())}
+                  {displayTimelineDate((timeline.min + timeline.max) / 2)}
                 </span>
-                <span>{formatCalendarDate(new Date(timeline.max).toISOString())}</span>
+                <span>{displayTimelineDate(timeline.max)}</span>
               </div>
 
               <div className="timeline-list">
@@ -455,11 +458,11 @@ export function ProjectsPage() {
           ) : (
             <div className="timeline-card task-gantt">
               <div className="timeline-scale">
-                <span>{formatCalendarDate(new Date(taskTimeline.min).toISOString())}</span>
+                <span>{displayTimelineDate(taskTimeline.min)}</span>
                 <span>
-                  {formatCalendarDate(new Date((taskTimeline.min + taskTimeline.max) / 2).toISOString())}
+                  {displayTimelineDate((taskTimeline.min + taskTimeline.max) / 2)}
                 </span>
-                <span>{formatCalendarDate(new Date(taskTimeline.max).toISOString())}</span>
+                <span>{displayTimelineDate(taskTimeline.max)}</span>
               </div>
 
               <div className="timeline-list">
