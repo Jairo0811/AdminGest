@@ -56,11 +56,10 @@ describe('QuoteVerificationPage', () => {
   });
 
   it('never keeps the previous quote visible when navigating to another code', async () => {
-    apiMock.mockImplementation((url: string) =>
-      url.endsWith('/a')
-        ? Promise.resolve(quote)
-        : new Promise(() => undefined),
-    );
+    apiMock.mockImplementation((url: string) => {
+      if (url.endsWith('/a')) return Promise.resolve(quote);
+      return new Promise(() => undefined);
+    });
     renderQuote();
     expect(await screen.findByText('COT-001')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('link', { name: 'Ver otra' }));
