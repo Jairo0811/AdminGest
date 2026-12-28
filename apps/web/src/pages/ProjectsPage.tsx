@@ -1,3 +1,4 @@
+import { formatCalendarDate } from '../utils/calendar-date';
 import { ChangeEvent, useMemo, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { CalendarRange, Download, FileUp, List, Milestone, Printer } from 'lucide-react';
@@ -74,6 +75,9 @@ const PROJECT_STATUS_LABELS: Record<string, string> = Object.fromEntries(
     .find((field) => field.name === 'status')!
     .options!.map((option) => [option.value, option.label]),
 );
+
+const displayTimelineDate = (timestamp: number) =>
+  formatCalendarDate(new Date(timestamp).toISOString());
 
 const daysBetween = (start?: string, finish?: string) => {
   if (!start || !finish) return 0;
@@ -343,11 +347,9 @@ export function ProjectsPage() {
           ) : (
             <div className="timeline-card">
               <div className="timeline-scale">
-                <span>{new Date(timeline.min).toLocaleDateString('es-DO')}</span>
-                <span>
-                  {new Date((timeline.min + timeline.max) / 2).toLocaleDateString('es-DO')}
-                </span>
-                <span>{new Date(timeline.max).toLocaleDateString('es-DO')}</span>
+                <span>{displayTimelineDate(timeline.min)}</span>
+                <span>{displayTimelineDate((timeline.min + timeline.max) / 2)}</span>
+                <span>{displayTimelineDate(timeline.max)}</span>
               </div>
 
               <div className="timeline-list">
@@ -454,11 +456,9 @@ export function ProjectsPage() {
           ) : (
             <div className="timeline-card task-gantt">
               <div className="timeline-scale">
-                <span>{new Date(taskTimeline.min).toLocaleDateString('es-DO')}</span>
-                <span>
-                  {new Date((taskTimeline.min + taskTimeline.max) / 2).toLocaleDateString('es-DO')}
-                </span>
-                <span>{new Date(taskTimeline.max).toLocaleDateString('es-DO')}</span>
+                <span>{displayTimelineDate(taskTimeline.min)}</span>
+                <span>{displayTimelineDate((taskTimeline.min + taskTimeline.max) / 2)}</span>
+                <span>{displayTimelineDate(taskTimeline.max)}</span>
               </div>
 
               <div className="timeline-list">

@@ -89,7 +89,7 @@ describe('Modal', () => {
 
 const renderEntityPage = () => {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  return render(
+  const rendered = render(
     <QueryClientProvider client={client}>
       <EntityPage
         columns={[
@@ -110,6 +110,7 @@ const renderEntityPage = () => {
       />
     </QueryClientProvider>,
   );
+  return { ...rendered, client };
 };
 
 describe('EntityPage', () => {
@@ -164,5 +165,23 @@ describe('EntityPage', () => {
     apiMock.mockResolvedValue([]);
     await act(async () => resolveSave({ id: '2' }));
     expect(await screen.findByText('Cliente guardado correctamente.')).toBeInTheDocument();
+  });
+
+  it('clamps the active page when the last item on that page disappears', async () => {
+    const items = Array.from({ length: 11 }, (_, index) => ({
+      id: String(index + 1),
+      name: `Cliente ${index + 1}`,
+    }));
+    apiMock.mockResolvedValue(items);
+    const { client } = renderEntityPage();
+    expect(await screen.findByText('Cliente 1')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Página siguiente' }));
+    expect(await screen.findByText('Cliente 11')).toBeInTheDocument();
+
+    act(() => {
+      client.setQueryData(['/customers'], items.slice(0, 10));
+    });
+    expect(await screen.findByText('Cliente 10')).toBeInTheDocument();
+    expect(screen.queryByText('Cliente 11')).not.toBeInTheDocument();
   });
 });

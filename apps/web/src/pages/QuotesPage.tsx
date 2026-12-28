@@ -1,3 +1,4 @@
+import { formatCalendarDate } from '../utils/calendar-date';
 import { useState } from 'react';
 import { LoaderCircle, Printer } from 'lucide-react';
 import { api } from '../api/client';
@@ -104,7 +105,7 @@ export function QuotesPage() {
           label: 'Emisión',
           exportValue: (item) => String(item.issueDate),
           exportFormat: 'date',
-          render: (item) => new Date(String(item.issueDate)).toLocaleDateString('es-DO'),
+          render: (item) => formatCalendarDate(String(item.issueDate)),
         },
         {
           label: 'Total',

@@ -26,7 +26,7 @@ const currency = new Intl.NumberFormat('es-DO', {
 });
 
 export function ReportsPage() {
-  const { data, isLoading, error } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ['dashboard'],
     queryFn: () => api<Summary>('/dashboard'),
   });
@@ -58,8 +58,6 @@ export function ReportsPage() {
         </div>
       </div>
 
-      {error && <div className="alert error">{(error as Error).message}</div>}
-
       {isLoading ? (
         <div className="report-grid" aria-label="Cargando reportes">
           {Array.from({ length: 3 }, (_, index) => (
@@ -72,7 +70,15 @@ export function ReportsPage() {
             </article>
           ))}
         </div>
-      ) : (
+      ) : isError ? (
+        <div className="empty-state empty-state--error" role="alert">
+          <strong>No fue posible cargar los reportes</strong>
+          <p>{error instanceof Error ? error.message : 'Inténtalo de nuevo.'}</p>
+          <button className="secondary-button" onClick={() => void refetch()} type="button">
+            Reintentar
+          </button>
+        </div>
+      ) : data ? (
         <>
           <div className="report-grid">
             <article className="report-card">
@@ -92,7 +98,9 @@ export function ReportsPage() {
             <article className="report-card">
               <TrendingUp />
               <span>
-                <small>Participación de clientes</small>
+                <small title="Clientes activos sobre el total de clientes activos y prospectos nuevos">
+                  Proporción de clientes
+                </small>
                 <strong>{customerShare}%</strong>
               </span>
             </article>
@@ -117,6 +125,8 @@ export function ReportsPage() {
             ))}
           </article>
         </>
+      ) : (
+        <div className="empty-state">No hay datos de reportes disponibles.</div>
       )}
     </section>
   );

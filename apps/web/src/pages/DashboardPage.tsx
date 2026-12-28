@@ -310,6 +310,13 @@ function PipelineFunnel({ stages }: { stages: Dashboard['opportunitiesByStage'] 
 
 export function DashboardPage() {
   const { user } = useAuth();
+  const hour = new Date().getHours();
+  let greeting = 'Buenas noches';
+  if (hour < 12) {
+    greeting = 'Buenos días';
+  } else if (hour < 19) {
+    greeting = 'Buenas tardes';
+  }
   const profile = roleProfiles[user?.role ?? 'VIEWER'] ?? roleProfiles.VIEWER;
   const { data, isLoading, error } = useQuery({
     queryKey: ['dashboard', user?.role],
@@ -329,7 +336,9 @@ export function DashboardPage() {
       <div className="page-heading">
         <div>
           <p className="eyebrow">{profile.eyebrow}</p>
-          <h1>Buenos días, {user?.firstName}</h1>
+          <h1>
+            {greeting}, {user?.firstName}
+          </h1>
           <p>{profile.description}</p>
         </div>
         <span className="date-chip">

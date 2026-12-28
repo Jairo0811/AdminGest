@@ -1,4 +1,4 @@
-import { IsEmail, IsOptional, IsString, Length, MinLength } from 'class-validator';
+import { IsEmail, IsOptional, IsString, Length, Matches } from 'class-validator';
 import { IsDominicanTaxId } from '../../../common/validation/is-dominican-tax-id.decorator';
 
 export class RegisterDto {
@@ -23,6 +23,9 @@ export class RegisterDto {
   email!: string;
 
   @IsString()
-  @MinLength(10)
+  @Length(10, 72)
+  @Matches(/[a-z]/, { message: 'La contraseña debe incluir una letra minúscula.' })
+  @Matches(/[A-Z]/, { message: 'La contraseña debe incluir una letra mayúscula.' })
+  @Matches(/[0-9]/, { message: 'La contraseña debe incluir un número.' })
   password!: string;
 }

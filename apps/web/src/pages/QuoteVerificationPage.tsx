@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { CheckCircle2, FileSearch, ShieldCheck, XCircle } from 'lucide-react';
+import { CheckCircle2, Clock3, FileSearch, ShieldCheck, XCircle } from 'lucide-react';
 import { useParams } from 'react-router-dom';
 import { ApiError, api } from '../api/client';
 import { BrandLogo } from '../components/BrandLogo';
+import { formatCalendarDate } from '../utils/calendar-date';
 import './quote-verification.css';
 
 interface QuoteVerification {
@@ -35,19 +36,33 @@ const statusLabels: Record<string, string> = {
 
 export function QuoteVerificationPage() {
   const { publicCode = '' } = useParams();
-  const [quote, setQuote] = useState<QuoteVerification | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [response, setResponse] = useState<{ code: string; value: QuoteVerification } | null>(null);
+  const [failure, setFailure] = useState<{ code: string; message: string } | null>(null);
+  // Results are keyed to the URL code, so the previous document never flashes on navigation.
+  const quote = response?.code === publicCode ? response.value : null;
+  const error = failure?.code === publicCode ? failure.message : null;
 
   useEffect(() => {
+    let active = true;
+    setResponse(null);
+    setFailure(null);
     api<QuoteVerification>(`/quotes/verify/${encodeURIComponent(publicCode)}`)
-      .then(setQuote)
+      .then((value) => {
+        if (active) setResponse({ code: publicCode, value });
+      })
       .catch((reason: unknown) => {
-        setError(
-          reason instanceof ApiError && reason.status === 404
-            ? 'No encontramos una cotización asociada a este código.'
-            : 'No fue posible verificar el documento en este momento.',
-        );
+        if (!active) return;
+        setFailure({
+          code: publicCode,
+          message:
+            reason instanceof ApiError && reason.status === 404
+              ? 'No encontramos una cotización asociada a este código.'
+              : 'No fue posible verificar el documento en este momento.',
+        });
       });
+    return () => {
+      active = false;
+    };
   }, [publicCode]);
 
   if (error) {
@@ -79,17 +94,31 @@ export function QuoteVerificationPage() {
 
   const accepted = quote.status === 'ACCEPTED';
   const invalid = quote.status === 'REJECTED';
+  const expired = quote.status === 'EXPIRED';
+  let badgeStyle = accepted ? 'accepted' : '';
+  let badgeText = 'Documento auténtico';
+  if (invalid) {
+    badgeStyle = 'invalid';
+    badgeText = 'Cotización rechazada';
+  } else if (expired) {
+    badgeStyle = 'expired';
+    badgeText = 'Cotización vencida';
+  }
 
   return (
     <main className="verification-shell">
       <section className="verification-card">
         <header className="verification-header">
           <BrandLogo />
-          <span
-            className={`verification-badge ${invalid ? 'invalid' : accepted ? 'accepted' : ''}`}
-          >
-            {invalid ? <XCircle size={18} /> : <ShieldCheck size={18} />}
-            {invalid ? 'Documento rechazado' : 'Documento auténtico'}
+          <span className={`verification-badge ${badgeStyle}`}>
+            {invalid ? (
+              <XCircle size={18} />
+            ) : expired ? (
+              <Clock3 size={18} />
+            ) : (
+              <ShieldCheck size={18} />
+            )}
+            {badgeText}
           </span>
         </header>
 
@@ -113,15 +142,11 @@ export function QuoteVerificationPage() {
           </div>
           <div>
             <dt>Fecha de emisión</dt>
-            <dd>{new Date(quote.issueDate).toLocaleDateString('es-DO')}</dd>
+            <dd>{formatCalendarDate(quote.issueDate)}</dd>
           </div>
           <div>
             <dt>Válida hasta</dt>
-            <dd>
-              {quote.validUntil
-                ? new Date(quote.validUntil).toLocaleDateString('es-DO')
-                : 'Sin vencimiento'}
-            </dd>
+            <dd>{quote.validUntil ? formatCalendarDate(quote.validUntil) : 'Sin vencimiento'}</dd>
           </div>
           <div>
             <dt>Subtotal</dt>
