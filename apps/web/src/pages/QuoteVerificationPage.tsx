@@ -95,6 +95,15 @@ export function QuoteVerificationPage() {
   const accepted = quote.status === 'ACCEPTED';
   const invalid = quote.status === 'REJECTED';
   const expired = quote.status === 'EXPIRED';
+  let badgeStyle = accepted ? 'accepted' : '';
+  let badgeText = 'Documento auténtico';
+  if (invalid) {
+    badgeStyle = 'invalid';
+    badgeText = 'Cotización rechazada';
+  } else if (expired) {
+    badgeStyle = 'expired';
+    badgeText = 'Cotización vencida';
+  }
 
   return (
     <main className="verification-shell">
@@ -102,7 +111,7 @@ export function QuoteVerificationPage() {
         <header className="verification-header">
           <BrandLogo />
           <span
-            className={`verification-badge ${invalid ? 'invalid' : expired ? 'expired' : accepted ? 'accepted' : ''}`}
+            className={`verification-badge ${badgeStyle}`}
           >
             {invalid ? (
               <XCircle size={18} />
@@ -111,7 +120,7 @@ export function QuoteVerificationPage() {
             ) : (
               <ShieldCheck size={18} />
             )}
-            {invalid ? 'Cotización rechazada' : expired ? 'Cotización vencida' : 'Documento auténtico'}
+            {badgeText}
           </span>
         </header>
 
@@ -140,9 +149,7 @@ export function QuoteVerificationPage() {
           <div>
             <dt>Válida hasta</dt>
             <dd>
-              {quote.validUntil
-                ? formatCalendarDate(quote.validUntil)
-                : 'Sin vencimiento'}
+              {quote.validUntil ? formatCalendarDate(quote.validUntil) : 'Sin vencimiento'}
             </dd>
           </div>
           <div>
